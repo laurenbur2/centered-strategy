@@ -670,3 +670,17 @@
 .page-projects .nav:not(.is-scrolled) .nav__toggle span { background: var(--cream); }
 .page-projects .proof, .page-projects .proof .marquee { background: var(--forest-deep); }
 .page-projects .proof, .page-projects .proof .marquee { background: var(--forest); border-top: 1px solid rgba(251,247,245,.12); }
+
+/* About: what Lauren does */
+.skills { background: var(--cream); }
+.skills .section__title em { color: var(--green); }
+.skills .section__sub { max-width: 56ch; margin-inline: auto; }
+.skills__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.9rem, 2vw, 1.4rem); }
+.skill-card { background: #fff; border-radius: 22px; padding: 1.5rem 1.35rem 1.6rem; box-shadow: 0 22px 44px -34px rgba(12,23,16,.5); transition: translate .4s cubic-bezier(.2,.7,.2,1), opacity .8s; }
+.skill-card:hover { translate: 0 -4px; }
+.skill-card img { width: 54px; height: 54px; margin-bottom: .9rem; }
+.skill-card h3 { font-size: 1.35rem; font-weight: 400; margin-bottom: .45rem; }
+.skill-card p { color: var(--ink-soft); font-size: .93rem; line-height: 1.5; }
+.about-facts { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { .skills__grid, .about-facts { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .skills__grid, .about-facts { grid-template-columns: 1fr; } }
