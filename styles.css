@@ -632,3 +632,22 @@ a.case:hover .case__tile img { transform: scale(1.08); }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .m-reel { overflow-x: auto; } .m-reel__track { animation: none; }
 }
+
+/* Work page: side-scrolling galleries */
+.cases--rail {
+  display: flex; gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+  padding: 0.5rem 0 2.5rem; scrollbar-width: none;
+}
+.cases--rail::-webkit-scrollbar { display: none; }
+.cases--rail .case { flex: 0 0 calc((100% - 2 * clamp(1.25rem, 2.2vw, 1.75rem)) / 2.35); scroll-snap-align: start; }
+.cases--rail .case__frame { aspect-ratio: 4 / 3; }
+.rail-nav { display: flex; justify-content: flex-end; gap: 0.6rem; margin: -4.2rem 0 1.4rem; }
+.rail-btn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--green); background: transparent; color: var(--green); font-size: 1.25rem; cursor: pointer; transition: background .25s, color .25s, opacity .25s; }
+.rail-btn:hover:not(:disabled) { background: var(--green); color: var(--cream); }
+.rail-btn:disabled { opacity: .3; cursor: default; }
+@media (max-width: 900px) { .cases--rail .case { flex-basis: 70%; } }
+@media (max-width: 600px) {
+  .cases--rail .case { flex-basis: 84%; }
+  .rail-nav { margin-top: -1rem; }
+}
